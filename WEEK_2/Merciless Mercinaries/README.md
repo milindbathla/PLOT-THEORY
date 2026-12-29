@@ -66,6 +66,14 @@ In `notebooks/evaluation.ipynb`, we tested both search methods on three types of
 
 The Transformer model performed better on paraphrased and ambiguous queries, while both tied on exact keyword queries (chart saved at `notebooks/precision_at_5_comparison.png`).
 
+## Limitations
+
+- **Small subset:** Only 500 sampled articles (100 per category across 5 topics) are indexed rather than the full ~210k HuffPost dataset.
+- **Short text only:** The dataset provides headlines and short descriptions rather than full article bodies, which limits deeper context.
+- **Truncation at 256 tokens:** Articles longer than 256 tokens are truncated rather than chunked.
+- **Brute-force search:** Cosine similarity is computed linearly across all embeddings with NumPy, which is fast for 500 articles but would require an approximate nearest-neighbor index (e.g., FAISS) at larger scale.
+- **Subjective evaluation:** Relevance labels for Precision@5 were assigned manually on a small set of queries.
+
 ## Team
 
 - **Sujith Ranga** — Data preprocessing & EDA
